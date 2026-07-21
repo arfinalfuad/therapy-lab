@@ -1,0 +1,6 @@
+{
+  "name": "Therapy Lab / থেরাপি ল্যাব",
+  "description": "Therapy Lab - Bangladesh's Premier Telehealth & Physical Therapy Clinic Platform",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

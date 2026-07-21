@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Therapy Lab / থেরাপি ল্যাব - ডিজিটাল থেরাপি ও টেলিহেলথ প্ল্যাটফর্ম</title>
+  
+  <!-- Google Fonts: Poppins & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            slate: {
+              900: '#0f172a',
+            }
+          },
+          fontFamily: {
+            sans: ['Hind Siliguri', 'Poppins', 'sans-serif'],
+            display: ['Poppins', 'Hind Siliguri', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    :root {
+      --teal-600: #0d9488;
+      --teal-100: #ccfbf1;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-50: #f8fafc;
+      --slate-200: #e2e8f0;
+      --slate-400: #94a3b8;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, 'Hind Siliguri', 'Poppins', sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-900);
+    }
+    
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    
+    .glass-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+    }
+
+    .utility-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 20px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .utility-card:hover {
+      border-color: var(--teal-600);
+      box-shadow: 0 4px 20px rgba(13, 148, 136, 0.08);
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--teal-600);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .btn-primary:hover {
+      background: #0f766e;
+    }
+
+    .btn-secondary {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--slate-50);
+      border-color: var(--slate-400);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #0d9488;
+      border-radius: 4px;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(13, 148, 136, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+    }
+
+    .pulse-ring {
+      animation: pulse-ring 2s infinite;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printablePrescription, #printablePrescription * {
+        visibility: visible;
+      }
+      #printablePrescription {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between selection:bg-teal-100 selection:text-teal-800">
+
+  <!-- TOP EMERGENCY & STATUS BAR -->
+  <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center space-x-4 space-x-reverse">
+        <span class="flex items-center text-teal-400 font-medium">
+          <i class="fa-solid fa-phone-volume mr-2 text-teal-400"></i> জরুরী হটলাইন: <strong class="ml-1 text-white">০৯৬১২-৩৪৫৬৭৮</strong>
+        </span>
+        <span class="hidden md:inline text-slate-500">|</span>
+        <span class="hidden md:flex items-center text-emerald-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-ping"></span> ২৪/৭ বিশেষজ্ঞ অনলাইন ডক্টর প্রস্তুত
+        </span>
+      </div>
+      <div class="flex items-center space-x-4 space-x-reverse text-xs">
+        <a href="#branches" class="hover:text-teal-300 transition"><i class="fa-solid fa-location-dot mr-1 text-teal-400"></i> শাখা সমূহ</a>
+        <span class="text-slate-700">|</span>
+        <a href="javascript:void(0)" onclick="openModal('assessmentModal')" class="text-teal-300 hover:underline"><i class="fa-solid fa-clipboard-check mr-1"></i> ফ্রি অ্যাসেসমেন্ট</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200 transition-all no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center space-x-3 group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-600 to-teal-400 text-white flex items-center justify-center shadow-lg shadow-teal-600/30 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-hand-holding-medical text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-2xl font-bold tracking-tight text-slate-900 font-display block leading-none">Therapy Lab</span>
+            <span class="text-xs font-semibold text-teal-600 tracking-wider">থেরাপি ল্যাব</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-8 font-medium text-slate-700">
+          <a href="#home" class="hover:text-teal-600 transition py-2 border-b-2 border-teal-600 text-teal-700 font-semibold">হোম</a>
+          <a href="#services" class="hover:text-teal-600 transition py-2">সার্ভিস</a>
+          <a href="#doctors" class="hover:text-teal-600 transition py-2">ডাক্তারবৃন্দ</a>
+          <a href="#branches" class="hover:text-teal-600 transition py-2">ব্রাঞ্চসমূহ</a>
+          <a href="javascript:void(0)" onclick="openModal('assessmentModal')" class="hover:text-teal-600 transition py-2 text-teal-700 font-semibold flex items-center">
+            <span class="bg-teal-100 text-teal-800 text-xs px-2 py-0.5 rounded-full mr-1.5 font-bold">ফ্রি</span> এসেসমেন্ট
+          </a>
+        </nav>
+
+        <!-- Header Right Action CTAs -->
+        <div class="hidden md:flex items-center space-x-4">
+          <!-- Auth User Button or Login -->
+          <div id="authNavContainer">
+            <button onclick="openModal('authModal')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-100 hover:border-slate-400 transition flex items-center shadow-sm">
+              <i class="fa-regular fa-user mr-2 text-teal-600"></i>
+              <span>লগইন / সাইনআপ</span>
+            </button>
+          </div>
+
+          <a href="#doctors" class="px-5 py-2.5 rounded-xl bg-teal-600 text-white font-semibold hover:bg-teal-700 shadow-lg shadow-teal-600/25 hover:shadow-teal-600/40 transition flex items-center transform hover:-translate-y-0.5">
+            <i class="fa-solid fa-calendar-check mr-2"></i>
+            <span>কনসাল্টেশন বুক করুন</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Hamburger Button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+          <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-3 shadow-xl">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg font-medium text-teal-700 bg-teal-50">হোম</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg font-medium text-slate-700 hover:bg-slate-50">সার্ভিস</a>
+      <a href="#doctors" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg font-medium text-slate-700 hover:bg-slate-50">ডাক্তারবৃন্দ</a>
+      <a href="#branches" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg font-medium text-slate-700 hover:bg-slate-50">ব্রাঞ্চসমূহ</a>
+      <a href="javascript:void(0)" onclick="toggleMobileMenu(); openModal('assessmentModal')" class="block py-2.5 px-3 rounded-lg font-medium text-teal-700 bg-teal-100/60">ফ্রি এসেসমেন্ট দিন</a>
+      <div class="pt-2 border-t border-slate-100 flex flex-col space-y-2">
+        <button onclick="toggleMobileMenu(); openModal('authModal')" class="w-full py-2.5 rounded-xl border border-slate-300 text-slate-700 font-medium">লগইন / সাইনআপ</button>
+        <a href="#doctors" onclick="toggleMobileMenu()" class="w-full py-2.5 rounded-xl bg-teal-600 text-white font-semibold text-center shadow-md">কনসাল্টেশন বুক করুন</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-teal-50/70 via-white to-slate-50 py-16 lg:py-24">
+      <!-- Background subtle blobs -->
+      <div class="absolute top-0 right-0 -mt-12 -mr-12 w-96 h-96 rounded-full bg-teal-200/40 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 -mb-12 -ml-12 w-96 h-96 rounded-full bg-teal-100/50 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Hero Text Column -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center space-x-2 bg-teal-100/80 border border-teal-200 text-teal-800 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+              <span>বাংলাদেশের ১ নম্বর ডিজিটাল থেরাপি ক্লিনিক</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">
+              মানসিক ও শারীরিক স্বাস্থ্যে আপনার বিশ্বস্ত <span class="text-teal-600 underline decoration-teal-300 decoration-wavy underline-offset-8">ডিজিটাল থেরাপি পার্টনার</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              অভিজ্ঞ সাইকোথেরাপিস্ট ও ফিজিওথেরাপিস্টদের সাথে সরাসরি ১-অন-১ এইচডি ভিডিও সেশন এবং আমাদের বিশেষায়িত ক্লিনিকে উপস্থিত হয়ে নিয়মিত থেরাপি নিন। সুস্থ জীবনের পথে আমরা আছি আপনার সাথে।
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#doctors" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-teal-600 text-white font-bold text-lg hover:bg-teal-700 shadow-xl shadow-teal-600/30 hover:shadow-teal-600/50 transition transform hover:-translate-y-1 flex items-center justify-center">
+                <i class="fa-solid fa-user-doctor mr-3"></i> এখনই ডাক্তার বেছে নিন
+              </a>
+              <button onclick="openModal('assessmentModal')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-teal-700 font-bold text-lg border-2 border-teal-600 hover:bg-teal-50 shadow-md transition flex items-center justify-center">
+                <i class="fa-solid fa-list-check mr-3 text-teal-600"></i> ফ্রি এসেসমেন্ট দিন
+              </button>
+            </div>
+
+            <!-- Stats Showcase Badge Grid -->
+            <div class="pt-8 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center lg:text-left">
+              <div class="p-3 bg-white/70 rounded-xl border border-teal-100 shadow-sm">
+                <div class="text-2xl font-bold text-teal-600">১০,০০০+</div>
+                <div class="text-xs text-slate-500 font-medium">সুস্থ ও সন্তুষ্ট রোগী</div>
+              </div>
+              <div class="p-3 bg-white/70 rounded-xl border border-teal-100 shadow-sm">
+                <div class="text-2xl font-bold text-teal-600">৫০+</div>
+                <div class="text-xs text-slate-500 font-medium">বিশেষজ্ঞ ডাক্তার</div>
+              </div>
+              <div class="p-3 bg-white/70 rounded-xl border border-teal-100 shadow-sm">
+                <div class="text-2xl font-bold text-teal-600">৪.৯ ★</div>
+                <div class="text-xs text-slate-500 font-medium">গড় পেশেন্ট রেটিং</div>
+              </div>
+              <div class="p-3 bg-white/70 rounded-xl border border-teal-100 shadow-sm">
+                <div class="text-2xl font-bold text-teal-600">১২+</div>
+                <div class="text-xs text-slate-500 font-medium">শারীরিক শাখা কেন্দ্র</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Hero Image & Interactive Card Column -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <div class="absolute inset-0 bg-gradient-to-tr from-teal-400 to-teal-600 rounded-3xl transform rotate-2 scale-105 opacity-20 blur-lg"></div>
+              
+              <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                <img src="/src/assets/images/therapy_lab_hero_1784660970788.jpg" alt="Therapy Lab Doctor Consultation" class="w-full h-80 sm:h-96 object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent"></div>
+                
+                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl glass-card text-slate-900 shadow-lg">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-lg pulse-ring">
+                      <i class="fa-solid fa-video"></i>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">এইচডি লাইভ ভিডিও কনসাল্টেশন</div>
+                      <div class="text-xs text-teal-700 font-medium">নিরাপদ ও ২৫৬-বিট এনক্রিপ্টেড সংযোগ</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Live Doctor Badge -->
+              <div class="absolute -top-4 -left-4 bg-white p-3.5 rounded-2xl shadow-xl border border-slate-100 flex items-center space-x-3">
+                <div class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></div>
+                <span class="text-xs font-bold text-slate-800">এখনই অনলাইনে ডাক্তার মিলছে</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES DIRECTORY -->
+    <section id="services" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-teal-600 font-bold text-sm tracking-wider uppercase bg-teal-50 px-3.5 py-1 rounded-full border border-teal-200">আমাদের থেরাপি সেবাসমূহ</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">বিশেষায়িত থেরাপি ও ক্লিনিকাল কাউন্সিলিং</h2>
+          <p class="text-slate-600 mt-2 text-base">অভিজ্ঞ লাইসেন্সপ্রাপ্ত থেরাপিস্টদের সাহায্যে আপনার ও আপনার পরিবারের মানসিক ও শারীরিক সুস্বাস্থ্য নিশ্চিত করুন।</p>
+        </div>
+
+        <!-- Service Cards Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Card 1: Psychotherapy -->
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-teal-400 hover:shadow-xl transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-brain"></i>
+                </div>
+                <span class="text-xs font-semibold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">অনলাইন ও চেম্বার</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 group-hover:text-teal-600 transition">সাইকোথেরাপি ও কাউন্সিলিং</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">ডিপ্রেশন, এনজাইটি, ট্রমা ও মানসিক দুশ্চিন্তা নিরসনে সিবিটি (CBT) এবং বৈজ্ঞানিক থেরাপি সেশন।</p>
+              
+              <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> ডিপ্রেশন ও ওসিডি (OCD) ব্যবস্থাপনা</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> স্ট্রেস ও ফোবিয়া দূরীকরণ</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> কাপল ও ম্যারেজ কাউন্সেলিং</li>
+              </ul>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">ফি: ৳১২০০ / সেশন</span>
+              <button onclick="openServiceDetail('psychotherapy')" class="text-sm font-bold text-teal-600 hover:text-teal-700 flex items-center group-hover:underline">
+                বিস্তারিত দেখুন <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Speech Therapy -->
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-teal-400 hover:shadow-xl transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-comments"></i>
+                </div>
+                <span class="text-xs font-semibold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">শিশু ও প্রাপ্তবয়স্ক</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 group-hover:text-teal-600 transition">স্পিচ ও ল্যাঙ্গুয়েজ থেরাপি</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">স্পষ্ট উচ্চারণে সমস্যা, তোতলামি, কথা দেরিতে আসা বা তোতলামি চিকিৎসায় বিশেষায়িত প্রশিক্ষণ।</p>
+              
+              <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> শিশুদের দেরিতে কথা বলা সংশোধন</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> তোতলামি ও তোতলা ভাব দূরীকরণ</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> স্ট্রোক পরবর্তী স্পিচ রিহ্যাবিলিটেশন</li>
+              </ul>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">ফি: ৳১০০০ / সেশন</span>
+              <button onclick="openServiceDetail('speechtherapy')" class="text-sm font-bold text-teal-600 hover:text-teal-700 flex items-center group-hover:underline">
+                বিস্তারিত দেখুন <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 3: Physiotherapy -->
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-teal-400 hover:shadow-xl transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-person-walking-rebound"></i>
+                </div>
+                <span class="text-xs font-semibold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">শারীরিক থেরাপি</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 group-hover:text-teal-600 transition">ফিজিওথেরাপি ও পেইন কেয়ার</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">কোমর ব্যথা, ঘাড় ব্যথা, প্যারালাইসিস ও হাঁটু ব্যথায় অত্যাধুনিক ইলেকট্রোথেরাপি ও ম্যানুয়াল চিকিৎসা।</p>
+              
+              <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> ব্যাক পেইন ও সার্ভাইকেল ডিস্ক প্রোপালস</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> স্ট্রোক প্যারালাইসিস পুনর্বাসন</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> স্পোর্টস ইঞ্জুরি ও মাসল রিলিজ</li>
+              </ul>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">ফি: ৳১৫০০ / সেশন</span>
+              <button onclick="openServiceDetail('physiotherapy')" class="text-sm font-bold text-teal-600 hover:text-teal-700 flex items-center group-hover:underline">
+                বিস্তারিত দেখুন <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 4: Child & Adolescent Counseling -->
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-teal-400 hover:shadow-xl transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-child"></i>
+                </div>
+                <span class="text-xs font-semibold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">বিশেষ যত্ন</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 group-hover:text-teal-600 transition">শিশু ও কিশোর কাউন্সেলিং</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">অটিজম, এডিএইচডি (ADHD), মনোযোগহীনতা ও বয়ঃসন্ধিকালীন আচরণগত সমস্যার প্রফেশনাল সমাধান।</p>
+              
+              <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> অটিজম ও এডিএইচডি (ADHD) ম্যানেজমেন্ট</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> পড়াশোনায় অনীহা ও আচরণ পরিবর্তন</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> প্যারেন্টিং গাইডলাইন সেশন</li>
+              </ul>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">ফি: ৳১৪০০ / সেশন</span>
+              <button onclick="openServiceDetail('childcounseling')" class="text-sm font-bold text-teal-600 hover:text-teal-700 flex items-center group-hover:underline">
+                বিস্তারিত দেখুন <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 5: Occupational Therapy -->
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-teal-400 hover:shadow-xl transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-hands-holding"></i>
+                </div>
+                <span class="text-xs font-semibold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">দৈনন্দিন দক্ষতা</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 group-hover:text-teal-600 transition">অকুপেশনাল থেরাপি</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">শারীরিক বা মানসিক প্রতিবন্ধকতায় দৈনন্দিন কাজ নিজে করার দক্ষতা পুনর্গঠন থেরাপি।</p>
+              
+              <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> ফাইন মটর ও মোটর স্কিল ডেভেলপমেন্ট</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> সেন্সরি ইন্টিগ্রেশন থেরাপি</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> কর্মক্ষেত্রে পুর্নবাসন প্রশিক্ষণ</li>
+              </ul>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">ফি: ৳১২০০ / সেশন</span>
+              <button onclick="openServiceDetail('occupational')" class="text-sm font-bold text-teal-600 hover:text-teal-700 flex items-center group-hover:underline">
+                বিস্তারিত দেখুন <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 6: Neuro Rehabilitation -->
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-teal-400 hover:shadow-xl transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-briefcase-medical"></i>
+                </div>
+                <span class="text-xs font-semibold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">নিউরো কেয়ার</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 group-hover:text-teal-600 transition">নিউরো রিহ্যাবিলিটেশন</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">মস্তিষ্ক ও স্নায়ুতন্ত্রের জটিলতায় ভারসাম্য ও চলাচলের স্বাভাবিকতা ফিরিয়ে আনার থেরাপি।</p>
+              
+              <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> পার্কিনসন্স ও আলঝেইমার কেয়ার</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> ফেসিয়াল পালসি (মুখের প্যারালাইসিস)</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-teal-600 mr-2"></i> স্পাইনাল কর্ড ইনজুরি চিকিৎসা</li>
+              </ul>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">ফি: ৳১৬০০ / সেশন</span>
+              <button onclick="openServiceDetail('neuro')" class="text-sm font-bold text-teal-600 hover:text-teal-700 flex items-center group-hover:underline">
+                বিস্তারিত দেখুন <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCTOR DIRECTORY SECTION -->
+    <section id="doctors" class="py-16 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="text-teal-600 font-bold text-sm tracking-wider uppercase bg-teal-100/70 px-3.5 py-1 rounded-full border border-teal-200">বিশেষজ্ঞ তালিকা</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">আমাদের অভিজ্ঞ ডাক্তার ও থেরাপিস্টগণ</h2>
+            <p class="text-slate-600 mt-1">জাতীয় ও আন্তর্জাতিক ডিগ্রিধারী নিবন্ধিত চিকিৎসকদের সাথে অ্যাপয়েন্টমেন্ট নিন।</p>
+          </div>
+
+          <!-- Doctor Filters -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative">
+              <i class="fa-solid fa-search absolute left-3 top-3 text-slate-400"></i>
+              <input type="text" id="doctorSearchInput" onkeyup="filterDoctors()" placeholder="ডাক্তারের নাম বা রোগ খুঁজুন..." class="pl-9 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white shadow-sm w-48 sm:w-64" />
+            </div>
+
+            <select id="specialtyFilter" onchange="filterDoctors()" class="py-2 px-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white shadow-sm">
+              <option value="all">সকল স্পেশালিটি</option>
+              <option value="psychotherapy">সাইকোথেরাপি</option>
+              <option value="physiotherapy">ফিজিওথেরাপি</option>
+              <option value="speech">স্পিচ থেরাপি</option>
+              <option value="child">শিশু ও কিশোর</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Doctor Cards Grid -->
+        <div id="doctorGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Doctor 1: Female Doctor -->
+          <div class="doctor-card bg-white rounded-3xl p-6 border border-slate-200/90 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between" data-specialty="psychotherapy" data-name="আরিয়ানা রহমান">
+            <div>
+              <div class="relative mb-5">
+                <img src="/src/assets/images/doctor_female_profile_1784660985189.jpg" alt="Dr. Ariana Rahman" class="w-full h-56 object-cover rounded-2xl shadow-md" />
+                <span class="absolute top-3 right-3 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center">
+                  <span class="w-2 h-2 rounded-full bg-white mr-1.5 animate-ping"></span> আজকে উপলব্ধ
+                </span>
+                <span class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-300/30">
+                  <i class="fa-solid fa-star text-amber-400 mr-1"></i> ৪.৯ (১৪০+ রিভিউ)
+                </span>
+              </div>
+
+              <div class="space-y-1">
+                <span class="text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full inline-block">সাইকিয়াট্রি ও সাইকোথেরাপি</span>
+                <h3 class="text-xl font-bold text-slate-900">ডঃ আরিয়ানা রহমান</h3>
+                <p class="text-xs text-slate-600 font-medium">এমবিবিএস (ডিইউ), এফসিপিএস (সাইকিয়াট্রি), এমডি (মানসিক রোগ)</p>
+                <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-award text-teal-600 mr-1"></i> ১০+ বছরের ক্লিনিকাল অভিজ্ঞতা</p>
+              </div>
+
+              <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-100 flex justify-between items-center text-xs">
+                <div>
+                  <span class="text-slate-500 block">ক্লিনিক ফি</span>
+                  <strong class="text-slate-900 text-sm">৳১২০০ / সেশন</strong>
+                </div>
+                <div class="text-right">
+                  <span class="text-slate-500 block">পরবর্তী এভেলেবল</span>
+                  <strong class="text-teal-700">আজকে, বিকেল ৪:০০</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-2">
+              <button onclick="viewDoctorProfile('ariana')" class="py-2.5 px-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-100 transition">
+                প্রোফাইল দেখুন
+              </button>
+              <button onclick="initiateBooking('ariana')" class="py-2.5 px-3 rounded-xl bg-teal-600 text-white font-semibold text-xs hover:bg-teal-700 shadow-md transition">
+                অ্যাপয়েন্টমেন্ট নিন
+              </button>
+            </div>
+          </div>
+
+          <!-- Doctor 2: Male Doctor -->
+          <div class="doctor-card bg-white rounded-3xl p-6 border border-slate-200/90 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between" data-specialty="physiotherapy" data-name="তানভীর আহমেদ">
+            <div>
+              <div class="relative mb-5">
+                <img src="/src/assets/images/doctor_male_profile_1784660999703.jpg" alt="Dr. Tanvir Ahmed" class="w-full h-56 object-cover rounded-2xl shadow-md" />
+                <span class="absolute top-3 right-3 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center">
+                  <span class="w-2 h-2 rounded-full bg-white mr-1.5 animate-ping"></span> আজকে উপলব্ধ
+                </span>
+                <span class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-300/30">
+                  <i class="fa-solid fa-star text-amber-400 mr-1"></i> ৪.৯৫ (১৮০+ রিভিউ)
+                </span>
+              </div>
+
+              <div class="space-y-1">
+                <span class="text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full inline-block">কনসালটেন্ট ফিজিওথেরাপি</span>
+                <h3 class="text-xl font-bold text-slate-900">ডঃ তানভীর আহমেদ</h3>
+                <p class="text-xs text-slate-600 font-medium">বিপিটি (ডিইউ), এমপিটি (অর্থোপেডিকস, ইউকে), পিজিডি (স্পোর্টস)</p>
+                <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-award text-teal-600 mr-1"></i> ১২+ বছরের স্পোর্টস ও ব্যাকপেইন কেয়ার অভিজ্ঞতা</p>
+              </div>
+
+              <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-100 flex justify-between items-center text-xs">
+                <div>
+                  <span class="text-slate-500 block">ক্লিনিক ফি</span>
+                  <strong class="text-slate-900 text-sm">৳১৫০০ / সেশন</strong>
+                </div>
+                <div class="text-right">
+                  <span class="text-slate-500 block">পরবর্তী এভেলেবল</span>
+                  <strong class="text-teal-700">আজকে, সন্ধ্যা ৬:৩০</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-2">
+              <button onclick="viewDoctorProfile('tanvir')" class="py-2.5 px-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-100 transition">
+                প্রোফাইল দেখুন
+              </button>
+              <button onclick="initiateBooking('tanvir')" class="py-2.5 px-3 rounded-xl bg-teal-600 text-white font-semibold text-xs hover:bg-teal-700 shadow-md transition">
+                অ্যাপয়েন্টমেন্ট নিন
+              </button>
+            </div>
+          </div>
+
+          <!-- Doctor 3: Speech Therapist -->
+          <div class="doctor-card bg-white rounded-3xl p-6 border border-slate-200/90 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between" data-specialty="speech" data-name="সাবিহা আক্তার">
+            <div>
+              <div class="relative mb-5">
+                <img src="https://images.unsplash.com/photo-1594824813566-8885536551b8?w=800&auto=format&fit=crop&q=80" alt="Dr. Sabiha Akter" class="w-full h-56 object-cover rounded-2xl shadow-md" />
+                <span class="absolute top-3 right-3 bg-teal-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                  আগামীকাল উপলব্ধ
+                </span>
+                <span class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-300/30">
+                  <i class="fa-solid fa-star text-amber-400 mr-1"></i> ৪.৮৫ (৯৫+ রিভিউ)
+                </span>
+              </div>
+
+              <div class="space-y-1">
+                <span class="text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full inline-block">স্পিচ ও ল্যাঙ্গুয়েজ থেরাপিস্ট</span>
+                <h3 class="text-xl font-bold text-slate-900">ডঃ সাবিহা আক্তার</h3>
+                <p class="text-xs text-slate-600 font-medium">বিএসসি (স্পিচ অ্যান্ড ল্যাঙ্গুয়েজ থেরাপি, সিআরপি), এমএস (ডিইউ)</p>
+                <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-award text-teal-600 mr-1"></i> ৮+ বছরের স্পিচ রিহ্যাব অভিজ্ঞতা</p>
+              </div>
+
+              <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-100 flex justify-between items-center text-xs">
+                <div>
+                  <span class="text-slate-500 block">ক্লিনিক ফি</span>
+                  <strong class="text-slate-900 text-sm">৳১০০০ / সেশন</strong>
+                </div>
+                <div class="text-right">
+                  <span class="text-slate-500 block">পরবর্তী এভেলেবল</span>
+                  <strong class="text-teal-700">কাল, সকাল ১০:০০</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-2">
+              <button onclick="viewDoctorProfile('sabiha')" class="py-2.5 px-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-100 transition">
+                প্রোফাইল দেখুন
+              </button>
+              <button onclick="initiateBooking('sabiha')" class="py-2.5 px-3 rounded-xl bg-teal-600 text-white font-semibold text-xs hover:bg-teal-700 shadow-md transition">
+                অ্যাপয়েন্টমেন্ট নিন
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PHYSICAL CLINIC BRANCHES -->
+    <section id="branches" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-teal-600 font-bold text-sm tracking-wider uppercase bg-teal-50 px-3.5 py-1 rounded-full border border-teal-200">আমাদের ফিজিক্যাল ক্লিনিকসমূহ</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">অত্যাধুনিক সরঞ্জামসমৃদ্ধ ব্রাঞ্চসমূহ</h2>
+          <p class="text-slate-600 mt-2">আপনার নিকটস্থTherapy Lab এর সুসজ্জিত ফিজিক্যাল সেন্টারে এসে স্বশরীরে থেরাপি নিতে পারেন।</p>
+        </div>
+
+        <!-- Branch Tabs -->
+        <div class="flex justify-center mb-8 border-b border-slate-200 overflow-x-auto">
+          <button onclick="switchBranch('dhanmondi')" id="tab-dhanmondi" class="branch-tab py-3 px-6 font-bold text-sm text-teal-600 border-b-2 border-teal-600 whitespace-nowrap">
+            <i class="fa-solid fa-building flex-shrink-0 mr-2"></i> ধানমন্ডি শাখা (প্রধান কার্যালয়)
+          </button>
+          <button onclick="switchBranch('uttara')" id="tab-uttara" class="branch-tab py-3 px-6 font-bold text-sm text-slate-500 border-b-2 border-transparent hover:text-teal-600 whitespace-nowrap">
+            <i class="fa-solid fa-building flex-shrink-0 mr-2"></i> উত্তরা শাখা
+          </button>
+          <button onclick="switchBranch('chattogram')" id="tab-chattogram" class="branch-tab py-3 px-6 font-bold text-sm text-slate-500 border-b-2 border-transparent hover:text-teal-600 whitespace-nowrap">
+            <i class="fa-solid fa-building flex-shrink-0 mr-2"></i> চট্টগ্রাম শাখা
+          </button>
+          <button onclick="switchBranch('sylhet')" id="tab-sylhet" class="branch-tab py-3 px-6 font-bold text-sm text-slate-500 border-b-2 border-transparent hover:text-teal-600 whitespace-nowrap">
+            <i class="fa-solid fa-building flex-shrink-0 mr-2"></i> সিলেট শাখা
+          </button>
+        </div>
+
+        <!-- Branch Details Content Grid -->
+        <div id="branchContent" class="grid lg:grid-cols-12 gap-8 items-center bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-lg">
+          
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center space-x-2 bg-teal-100 text-teal-800 text-xs font-bold px-3 py-1 rounded-full">
+              <i class="fa-solid fa-check-circle mr-1"></i> খোলা আছে (আজকে)
+            </div>
+
+            <h3 id="branchTitle" class="text-2xl font-bold text-slate-900">ধানমন্ডি সেন্টার ও হেডঅফিস</h3>
+            
+            <p id="branchAddress" class="text-sm text-slate-600 leading-relaxed">
+              <i class="fa-solid fa-location-dot text-teal-600 mr-2"></i> হাউস ৪২, রোড ১১/এ, ধানমন্ডি, ঢাকা - ১২০৯ (ধানমন্ডি ৮ নম্বর ব্রিজের নিকটে)
+            </p>
+
+            <div class="space-y-2 text-xs text-slate-700 pt-2 border-t border-slate-200">
+              <div class="flex items-center"><i class="fa-regular fa-clock text-teal-600 mr-2.5 w-4"></i> <strong>খোলা থাকার সময়:</strong> <span id="branchHours" class="ml-1">প্রতিদিন সকাল ৮:০০ - রাত ১০:০০</span></div>
+              <div class="flex items-center"><i class="fa-solid fa-phone text-teal-600 mr-2.5 w-4"></i> <strong>সরাসরি কল:</strong> <span id="branchPhone" class="ml-1">০১৭০০-১২৩৪৫৬</span></div>
+              <div class="flex items-center"><i class="fa-solid fa-user-doctor text-teal-600 mr-2.5 w-4"></i> <strong>উপলব্ধ থেরাপিস্ট:</strong> <span id="branchDoctors" class="ml-1">১৫+ জন বিশেষজ্ঞ ডাক্তার</span></div>
+            </div>
+
+            <div class="pt-4 flex flex-wrap gap-3">
+              <a href="#doctors" class="px-5 py-2.5 rounded-xl bg-teal-600 text-white font-semibold text-xs hover:bg-teal-700 shadow-md transition flex items-center">
+                <i class="fa-solid fa-calendar-plus mr-2"></i> শাখায় অ্যাপয়েন্টমেন্ট নিন
+              </a>
+              <a href="tel:01700123456" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-white transition flex items-center">
+                <i class="fa-solid fa-headset mr-2 text-teal-600"></i> ব্রাঞ্চ ইনচার্জ কথা বলুন
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Simulated Map Container -->
+          <div class="lg:col-span-7 relative h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-teal-200 shadow-md bg-slate-200">
+            <!-- Simulated Vector Map Image / Graphic -->
+            <div id="simulatedMap" class="w-full h-full bg-cover bg-center transition-all duration-500 relative" style="background-image: url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=1200&auto=format&fit=crop&q=80');">
+              <div class="absolute inset-0 bg-slate-900/20 backdrop-blur-[1px]"></div>
+              
+              <!-- Interactive Map Pin -->
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center group cursor-pointer">
+                <div class="w-12 h-12 rounded-full bg-teal-600 text-white flex items-center justify-center text-xl shadow-2xl border-4 border-white mx-auto pulse-ring">
+                  <i class="fa-solid fa-clinic-medical"></i>
+                </div>
+                <div class="mt-1 bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-lg shadow-xl opacity-90">
+                  <span id="mapPinLabel">Therapy Lab Dhanmondi</span>
+                </div>
+              </div>
+
+              <!-- Map Overlay Controls -->
+              <div class="absolute top-3 right-3 flex flex-col space-y-1">
+                <button onclick="alert('ম্যাপ জুম ইন করা হলো')" class="w-8 h-8 rounded-lg bg-white text-slate-800 font-bold shadow hover:bg-slate-100 flex items-center justify-center text-xs"><i class="fa-solid fa-plus"></i></button>
+                <button onclick="alert('ম্যাপ জুম আউট করা হলো')" class="w-8 h-8 rounded-lg bg-white text-slate-800 font-bold shadow hover:bg-slate-100 flex items-center justify-center text-xs"><i class="fa-solid fa-minus"></i></button>
+              </div>
+
+              <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 shadow">
+                <i class="fa-solid fa-compass text-teal-600 mr-1"></i> গুগল ম্যাপ নেভিগেশন রেডি
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER SECTION -->
+  <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-slate-800">
+        
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center text-xl">
+              <i class="fa-solid fa-hand-holding-medical"></i>
+            </div>
+            <span class="text-2xl font-bold text-white font-display">Therapy Lab</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+            Therapy Lab হলো বাংলাদেশের প্রথম ও ডিজিটাল থেরাপি প্ল্যাটফর্ম, যেখানে সাইকোথেরাপি, ফিজিওথেরাপি এবং স্পিচ থেরাপির সমন্বিত বিশ্বস্ত সেবা প্রদান করা হয়।
+          </p>
+          <div class="flex space-x-3 text-lg">
+            <a href="#" class="w-9 h-9 rounded-full bg-slate-800 text-teal-400 hover:bg-teal-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-slate-800 text-teal-400 hover:bg-teal-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-slate-800 text-teal-400 hover:bg-teal-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">দ্রুত লিংক</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#home" class="hover:text-teal-400 transition">হোম পেজ</a></li>
+            <li><a href="#services" class="hover:text-teal-400 transition">আমাদের সেবাসমূহ</a></li>
+            <li><a href="#doctors" class="hover:text-teal-400 transition">ডাক্তারদের তালিকা</a></li>
+            <li><a href="#branches" class="hover:text-teal-400 transition">শারীরিক ব্রাঞ্চসমূহ</a></li>
+            <li><a href="javascript:void(0)" onclick="openModal('assessmentModal')" class="hover:text-teal-400 transition">ফ্রি অনলাইন এসেসমেন্ট</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">বিশেষায়িত থেরাপি</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#services" class="hover:text-teal-400 transition">সাইকোথেরাপি ও কাউন্সিলিং</a></li>
+            <li><a href="#services" class="hover:text-teal-400 transition">স্পিচ ও ল্যাঙ্গুয়েজ থেরাপি</a></li>
+            <li><a href="#services" class="hover:text-teal-400 transition">কোমর ও পিঠের ফিজিওথেরাপি</a></li>
+            <li><a href="#services" class="hover:text-teal-400 transition">শিশু আচরণ ও অটিজম কেয়ার</a></li>
+            <li><a href="#services" class="hover:text-teal-400 transition">প্যারালাইসিস রিহ্যাবিলিটেশন</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">জরুরী যোগাযোগ</h4>
+          <p class="text-xs leading-relaxed mb-3">হটলাইন: <strong>০৯৬১২-৩৪৫৬৭৮</strong> (২৪ ঘণ্টা)</p>
+          <p class="text-xs leading-relaxed mb-3">ইমেইল: info@therapylab.bd</p>
+          <div class="mt-4 pt-3 border-t border-slate-800">
+            <span class="text-[10px] text-slate-500 uppercase tracking-widest block mb-2">সুরক্ষিত পেমেন্ট মেথড</span>
+            <div class="flex items-center space-x-2 text-xs text-teal-400">
+              <span class="bg-slate-800 px-2 py-1 rounded">bKash</span>
+              <span class="bg-slate-800 px-2 py-1 rounded">Nagad</span>
+              <span class="bg-slate-800 px-2 py-1 rounded">Visa/Mastercard</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p>© ২০২৬ Therapy Lab (থেরাপি ল্যাব)। সর্বস্বত্ব সংরক্ষিত।</p>
+        <div class="flex space-x-4">
+          <a href="#" class="hover:underline">গোপনীয়তা নীতি</a>
+          <a href="#" class="hover:underline">ব্যবহারের শর্তাবলী</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS & SIMULATED SCREENS ==================== -->
+
+  <!-- 1. STEP-BY-STEP ASSESSMENT WIZARD MODAL -->
+  <div id="assessmentModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 my-8">
+      
+      <button onclick="closeModal('assessmentModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-xl font-bold p-2">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Wizard Header -->
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold text-teal-700 bg-teal-100 px-3 py-1 rounded-full uppercase">ফ্রি এআই স্বাস্থ এসেসমেন্ট</span>
+        <h3 class="text-2xl font-extrabold text-slate-900 mt-2">আপনার সঠিক থেরাপিস্ট নির্বাচন করুন</h3>
+        <p class="text-xs text-slate-500 mt-1">মাত্র ৩টি সংক্ষিপ্ত প্রশ্নের উত্তর দিয়ে উপযুক্ত ডাক্তারদের পরামর্শ পান।</p>
+      </div>
+
+      <!-- Step Progress Bar -->
+      <div class="w-full bg-slate-100 h-2 rounded-full mb-6 overflow-hidden">
+        <div id="wizardProgressBar" class="bg-teal-600 h-full w-1/3 transition-all duration-300"></div>
+      </div>
+
+      <!-- STEP 1: Problem Type -->
+      <div id="wizardStep1" class="wizard-step space-y-4">
+        <h4 class="text-sm font-bold text-slate-800">ধাপ ১/৩: আপনার শারীরিক বা মানসিক প্রধান সমস্যা কি?</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="selectWizardOption('type', 'psychotherapy', this)" class="wizard-option p-4 rounded-xl border border-slate-200 text-left hover:border-teal-600 hover:bg-teal-50 transition flex items-center space-x-3">
+            <i class="fa-solid fa-brain text-teal-600 text-xl"></i>
+            <div>
+              <strong class="text-sm block text-slate-900">মানসিক দুশ্চিন্তা ও ডিপ্রেশন</strong>
+              <span class="text-xs text-slate-500">সাইকোথেরাপি প্রয়োজন</span>
+            </div>
+          </button>
+          <button onclick="selectWizardOption('type', 'physiotherapy', this)" class="wizard-option p-4 rounded-xl border border-slate-200 text-left hover:border-teal-600 hover:bg-teal-50 transition flex items-center space-x-3">
+            <i class="fa-solid fa-bone text-teal-600 text-xl"></i>
+            <div>
+              <strong class="text-sm block text-slate-900">পিঠ, কোমর বা পেশীর ব্যথা</strong>
+              <span class="text-xs text-slate-500">ফিজিওথেরাপি প্রয়োজন</span>
+            </div>
+          </button>
+          <button onclick="selectWizardOption('type', 'speech', this)" class="wizard-option p-4 rounded-xl border border-slate-200 text-left hover:border-teal-600 hover:bg-teal-50 transition flex items-center space-x-3">
+            <i class="fa-solid fa-comments text-teal-600 text-xl"></i>
+            <div>
+              <strong class="text-sm block text-slate-900">কথা বলতে বা উচ্চারণে সমস্যা</strong>
+              <span class="text-xs text-slate-500">স্পিচ থেরাপি প্রয়োজন</span>
+            </div>
+          </button>
+          <button onclick="selectWizardOption('type', 'child', this)" class="wizard-option p-4 rounded-xl border border-slate-200 text-left hover:border-teal-600 hover:bg-teal-50 transition flex items-center space-x-3">
+            <i class="fa-solid fa-child text-teal-600 text-xl"></i>
+            <div>
+              <strong class="text-sm block text-slate-900">শিশুর আচরণ বা কথা বলায় দেরি</strong>
+              <span class="text-xs text-slate-500">চাইল্ড কাউন্সেলিং</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Duration -->
+      <div id="wizardStep2" class="wizard-step space-y-4 hidden">
+        <h4 class="text-sm font-bold text-slate-800">ধাপ ২/৩: এই সমস্যা কতদিন ধরে অনুভূত হচ্ছে?</h4>
+        <div class="space-y-2">
+          <button onclick="selectWizardOption('duration', '1week', this)" class="wizard-option w-full p-3.5 rounded-xl border border-slate-200 text-left hover:border-teal-600 hover:bg-teal-50 transition font-medium text-sm text-slate-800">
+            ১ সপ্তাহের কম সময় ধরে
+          </button>
+          <button onclick="selectWizardOption('duration', '1month', this)" class="wizard-option w-full p-3.5 rounded-xl border border-slate-200 text-left hover:border-teal-600 hover:bg-teal-50 transition font-medium text-sm text-slate-800">
+            ১ মাস থেকে ৬ মাস ধরে
+          </button>
+          <button onclick="selectWizardOption('duration', 'chronic', this)" class="wizard-option w-full p-3.5 rounded-xl border border-slate-200 text-left hover:border-teal-600 hover:bg-teal-50 transition font-medium text-sm text-slate-800">
+            ৬ মাসের বেশি বা দীর্ঘমেয়াদী সমস্যা
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Preferred Time & Age -->
+      <div id="wizardStep3" class="wizard-step space-y-4 hidden">
+        <h4 class="text-sm font-bold text-slate-800">ধাপ ৩/৩: আপনার জন্য সুবিধা জনক কনসাল্টেশন সময়সূচী:</h4>
+        <div class="grid grid-cols-3 gap-3">
+          <button onclick="selectWizardOption('time', 'morning', this)" class="wizard-option p-3 rounded-xl border border-slate-200 text-center hover:border-teal-600 hover:bg-teal-50 transition text-xs font-bold">
+            <i class="fa-solid fa-sun text-amber-500 text-lg block mb-1"></i> সকালের শিফট
+          </button>
+          <button onclick="selectWizardOption('time', 'afternoon', this)" class="wizard-option p-3 rounded-xl border border-slate-200 text-center hover:border-teal-600 hover:bg-teal-50 transition text-xs font-bold">
+            <i class="fa-solid fa-cloud-sun text-orange-400 text-lg block mb-1"></i> দুপুরের শিফট
+          </button>
+          <button onclick="selectWizardOption('time', 'evening', this)" class="wizard-option p-3 rounded-xl border border-slate-200 text-center hover:border-teal-600 hover:bg-teal-50 transition text-xs font-bold">
+            <i class="fa-solid fa-moon text-indigo-500 text-lg block mb-1"></i> সন্ধ্যার শিফট
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4: RESULT RECOMMENDATION -->
+      <div id="wizardStepResult" class="wizard-step space-y-4 hidden text-center">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h4 class="text-xl font-extrabold text-slate-900">আপনার এসেসমেন্ট সম্পন্ন হয়েছে!</h4>
+        <p class="text-xs text-slate-600">আপনার উত্তর বিশ্লেষণের ভিত্তিতে আমরা সেরা স্পেশালিস্ট সুপারিশ করছি:</p>
+
+        <div id="recommendationBox" class="p-4 rounded-2xl bg-teal-50 border border-teal-200 text-left flex items-center space-x-4">
+          <img src="/src/assets/images/doctor_female_profile_1784660985189.jpg" class="w-16 h-16 rounded-xl object-cover" />
+          <div>
+            <span class="text-[10px] font-bold uppercase text-teal-800 bg-teal-200/80 px-2 py-0.5 rounded">৯৮% ম্যাচ রেটিং</span>
+            <h5 class="text-base font-bold text-slate-900 mt-0.5">ডঃ আরিয়ানা রহমান</h5>
+            <p class="text-xs text-slate-600">সিনিয়র সাইকোথেরাপিস্ট (১০+ বছর অভিজ্ঞতা)</p>
+          </div>
+        </div>
+
+        <button onclick="closeModal('assessmentModal'); initiateBooking('ariana')" class="w-full py-3 rounded-xl bg-teal-600 text-white font-bold text-sm hover:bg-teal-700 shadow-lg">
+          সুপারিশকৃত ডাক্তারের সাথে বুক করুন
+        </button>
+      </div>
+
+      <!-- Wizard Control Buttons -->
+      <div id="wizardControls" class="mt-6 flex justify-between items-center pt-4 border-t border-slate-100">
+        <button id="wizardBackBtn" onclick="navigateWizard(-1)" class="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-800 disabled:opacity-40" disabled>
+          <i class="fa-solid fa-chevron-left mr-1"></i> পেছনে
+        </button>
+        <button id="wizardNextBtn" onclick="navigateWizard(1)" class="px-6 py-2.5 rounded-xl bg-teal-600 text-white font-bold text-xs hover:bg-teal-700 shadow-md">
+          পরবর্তী ধাপ <i class="fa-solid fa-chevron-right ml-1"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2. DOCTOR DETAIL PROFILE MODAL -->
+  <div id="doctorModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 my-8">
+      
+      <button onclick="closeModal('doctorModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-xl font-bold p-2">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex flex-col sm:flex-row gap-6 items-start">
+        <img id="docModalImage" src="/src/assets/images/doctor_female_profile_1784660985189.jpg" class="w-32 h-32 rounded-2xl object-cover shadow-lg border-2 border-teal-200" />
+        <div class="space-y-2 flex-grow">
+          <span id="docModalSpecialty" class="text-xs font-bold text-teal-700 bg-teal-100 px-3 py-1 rounded-full">সাইকিয়াট্রি ও সাইকোথেরাপি</span>
+          <h3 id="docModalName" class="text-2xl font-bold text-slate-900">ডঃ আরিয়ানা রহমান</h3>
+          <p id="docModalDegrees" class="text-xs text-slate-600 font-medium">এমবিবিএস (ডিইউ), এফসিপিএস (সাইকিয়াট্রি), এমডি (মানসিক রোগ)</p>
+          <p class="text-xs text-slate-500"><i class="fa-solid fa-id-badge text-teal-600 mr-1"></i> বিএমডিসি রেজিস্ট্রেশন নং: A-65892</p>
+          <div class="flex items-center space-x-2 text-xs font-bold text-amber-500 pt-1">
+            <i class="fa-solid fa-star"></i> <span id="docModalRating">৪.৯ (১৪০+ রোগী রিভিউ)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 space-y-4 text-xs text-slate-700">
+        <div>
+          <h4 class="font-bold text-slate-900 text-sm mb-1">ডাক্তার সম্পর্কে তথ্য</h4>
+          <p id="docModalBio" class="leading-relaxed text-slate-600">
+            ডঃ আরিয়ানা রহমান দীর্ঘ ১০ বছর ধরে মানসিক স্বাস্থ্য ও সাইকোথেরাপি সেবা প্রদান করে আসছেন। তিনি সিবিটি (CBT) এবং মাইন্ডফুলনেস থেরাপিতে বিশেষ প্রশিক্ষণপ্রাপ্ত।
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 text-sm mb-2">আজকের উপলব্ধ সময়সূচী</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 font-bold">বিকেল ৪:০০ - ৪:৩০</span>
+            <span class="px-3 py-1.5 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 font-bold">বিকেল ৫:০০ - ৫:৩০</span>
+            <span class="px-3 py-1.5 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 font-bold">সন্ধ্যা ৭:৩০ - ৮:০০</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex justify-end space-x-3">
+        <button onclick="closeModal('doctorModal')" class="px-5 py-2.5 rounded-xl border border-slate-300 font-bold text-xs text-slate-600">বন্ধ করুন</button>
+        <button id="docModalBookBtn" onclick="closeModal('doctorModal'); initiateBooking('ariana')" class="px-6 py-2.5 rounded-xl bg-teal-600 text-white font-bold text-xs hover:bg-teal-700 shadow-lg">
+          অ্যাপয়েন্টমেন্ট নিশ্চিত করুন
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. BOOKING & SSLCOMMERZ PAYMENT GATEWAY SIMULATION MODAL -->
+  <div id="bookingPaymentModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 my-8">
+      
+      <button onclick="closeModal('bookingPaymentModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-xl font-bold p-2">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold text-teal-700 bg-teal-100 px-3 py-1 rounded-full uppercase">সুরক্ষিত পেমেন্ট বুকিং</span>
+        <h3 class="text-2xl font-extrabold text-slate-900 mt-1">অ্যাপয়েন্টমেন্ট কনফার্মেশন</h3>
+        <p id="bookingDocName" class="text-xs text-slate-600 font-bold mt-1">ডঃ আরিয়ানা রহমান (সাইকোথেরাপি)</p>
+      </div>
+
+      <!-- Booking Form Step 1 -->
+      <form id="bookingForm" onsubmit="processPayment(event)" class="space-y-4 text-xs">
+        
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">তারিখ নির্বাচন করুন</label>
+            <input type="date" value="2026-07-22" required class="w-full p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 text-slate-900 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">সময় শিফট</label>
+            <select class="w-full p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 text-slate-900 font-semibold">
+              <option>বিকেল ৪:০০ - ৪:৩০ PM</option>
+              <option>বিকেল ৫:০০ - ৫:৩০ PM</option>
+              <option>সন্ধ্যা ৭:৩০ - ৮:০০ PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">রোগীর নাম</label>
+            <input type="text" id="patientInputName" value="আরিফ ফুলু" required class="w-full p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 text-slate-900 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">মোবাইল নম্বর</label>
+            <input type="tel" id="patientInputPhone" value="01712345678" required class="w-full p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 text-slate-900 font-semibold" />
+          </div>
+        </div>
+
+        <!-- Payment Method Tabs -->
+        <div>
+          <label class="block font-bold text-slate-800 mb-2">পেমেন্ট মেথড নির্বাচন করুন (SSLCommerz Secured)</label>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="selectPaymentTab('bkash')" id="payTabBkash" class="pay-tab p-2.5 rounded-xl border-2 border-teal-600 bg-teal-50 text-center font-bold text-slate-800">
+              <span class="block text-pink-600 text-sm">bKash</span>
+            </button>
+            <button type="button" onclick="selectPaymentTab('nagad')" id="payTabNagad" class="pay-tab p-2.5 rounded-xl border border-slate-200 text-center font-bold text-slate-800 hover:bg-slate-50">
+              <span class="block text-orange-600 text-sm">Nagad</span>
+            </button>
+            <button type="button" onclick="selectPaymentTab('rocket')" id="payTabRocket" class="pay-tab p-2.5 rounded-xl border border-slate-200 text-center font-bold text-slate-800 hover:bg-slate-50">
+              <span class="block text-purple-600 text-sm">Rocket</span>
+            </button>
+            <button type="button" onclick="selectPaymentTab('card')" id="payTabCard" class="pay-tab p-2.5 rounded-xl border border-slate-200 text-center font-bold text-slate-800 hover:bg-slate-50">
+              <span class="block text-blue-600 text-sm"><i class="fa-solid fa-credit-card mr-1"></i> কার্ড</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Simulated Payment Method Sub-Form -->
+        <div id="paymentFields" class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1" id="payMethodTitle">bKash ওয়ালেট থেকে সরাসরি পেমেন্ট</p>
+          <p class="text-[11px] text-slate-500 mb-3">আপনার বিকাশ একাউন্ট নম্বর প্রবেশ করিয়ে পেমেন্ট কনফার্ম করুন (সিমুলেশন)</p>
+          <input type="text" placeholder="০১৭XXXXXXXX" value="01712345678" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold mb-2" />
+        </div>
+
+        <!-- Order Fee Summary -->
+        <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-100 flex justify-between items-center text-xs">
+          <div>
+            <span class="text-slate-600 block">কনসাল্টেশন ফি: ৳১২০০ | ভ্যাট: ৳০</span>
+            <span class="text-teal-800 font-bold">মোট দেয় পরিমাণ:</span>
+          </div>
+          <strong class="text-xl font-extrabold text-teal-700">৳১২০০ BDT</strong>
+        </div>
+
+        <button type="submit" id="paySubmitBtn" class="w-full py-3.5 rounded-xl bg-teal-600 text-white font-bold text-sm hover:bg-teal-700 shadow-xl transition flex items-center justify-center">
+          <i class="fa-solid fa-lock mr-2"></i> পেমেন্ট নিশ্চিত করুন ও লাইভ রুমে যান
+        </button>
+
+      </form>
+
+      <!-- Processing Spinner State Overlay -->
+      <div id="paymentProcessingOverlay" class="hidden absolute inset-0 bg-white/95 rounded-3xl flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <div class="w-16 h-16 border-4 border-teal-600 border-t-transparent rounded-full animate-spin"></div>
+        <h4 class="text-xl font-bold text-slate-900">SSLCommerz পেমেন্ট প্রসেসিং হচ্ছে...</h4>
+        <p class="text-xs text-slate-500">অনুগ্রহ করে অপেক্ষা করুন, আপনাকে টেলিকনসাল্টেশন ভিডিও রুমে পুনঃনির্দেশ করা হচ্ছে।</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. REAL-TIME VIDEO CONSULTATION ROOM (AGORA SDK SIMULATION) -->
+  <div id="videoCallRoom" class="fixed inset-0 z-50 hidden bg-slate-950 text-white flex flex-col">
+    
+    <!-- Top Call Header Bar -->
+    <div class="p-4 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></div>
+        <div>
+          <h4 id="videoRoomDoctorName" class="font-bold text-sm">ডঃ আরিয়ানা রহমান (লাইভ সাইকোথেরাপি সেশন)</h4>
+          <span class="text-xs text-emerald-400 font-medium"><i class="fa-solid fa-shield-halved mr-1"></i> ২৫৬-বিট এন্ড-টু-এন্ড এনক্রিপ্টেড এইচডি কল</span>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <div class="bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700 text-xs font-mono font-bold text-emerald-400">
+          <i class="fa-regular fa-clock mr-1.5"></i> <span id="callTimer">00:15:30</span>
+        </div>
+        <button onclick="toggleChatDrawer()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm">
+          <i class="fa-solid fa-comments"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Call Stage Area -->
+    <div class="flex-grow relative flex items-center justify-center overflow-hidden p-4">
+      
+      <!-- Doctor Main Stream Video -->
+      <div class="w-full h-full max-w-5xl rounded-3xl overflow-hidden relative border border-slate-800 shadow-2xl bg-slate-900">
+        <img id="mainDocStreamImg" src="/src/assets/images/doctor_female_profile_1784660985189.jpg" class="w-full h-full object-cover filter brightness-95" />
+        
+        <!-- Live Speaking Indicator -->
+        <div class="absolute bottom-6 left-6 bg-slate-900/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-slate-700 flex items-center space-x-3">
+          <div class="flex items-end space-x-1 h-4">
+            <span class="w-1 bg-emerald-400 animate-bounce h-3"></span>
+            <span class="w-1 bg-emerald-400 animate-bounce h-4 delay-100"></span>
+            <span class="w-1 bg-emerald-400 animate-bounce h-2 delay-200"></span>
+          </div>
+          <span class="text-xs font-bold text-white">ডঃ আরিয়ানা কথা বলছেন...</span>
+        </div>
+      </div>
+
+      <!-- User Self Preview Thumbnail (Draggable simulation) -->
+      <div id="userSelfPreview" class="absolute top-8 right-8 w-44 sm:w-56 h-32 sm:h-40 rounded-2xl overflow-hidden border-2 border-teal-500 shadow-2xl bg-slate-800">
+        <video id="userCamVideo" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
+        <div id="userCamFallback" class="w-full h-full bg-slate-800 flex flex-col items-center justify-center p-2 text-center">
+          <i class="fa-solid fa-user-check text-2xl text-teal-400 mb-1"></i>
+          <span class="text-[10px] font-bold text-slate-300">আপনার ক্যামেরা (রোগী)</span>
+        </div>
+      </div>
+
+      <!-- Side Live Chat Drawer -->
+      <div id="chatDrawer" class="hidden absolute top-4 bottom-4 right-4 w-80 bg-slate-900/95 backdrop-blur-xl rounded-2xl border border-slate-800 p-4 flex flex-col shadow-2xl">
+        <div class="flex justify-between items-center pb-2 border-b border-slate-800">
+          <strong class="text-xs font-bold text-white">লাইভ চ্যাট ও ফাইল শেয়ার</strong>
+          <button onclick="toggleChatDrawer()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div id="chatMessages" class="flex-grow overflow-y-auto py-3 space-y-2 text-xs custom-scrollbar">
+          <div class="bg-slate-800 p-2.5 rounded-xl max-w-[85%] text-slate-200">
+            <strong class="text-[10px] text-teal-400 block">ডঃ আরিয়ানা</strong>
+            শুভ অপরাহ্ন! কেমন বোধ করছেন আজকের থেরাপিতে?
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800 flex space-x-2">
+          <input type="text" id="chatInputMsg" placeholder="মেসেজ লিখুন..." onkeypress="if(event.key==='Enter') sendChatMessage()" class="flex-grow bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none" />
+          <button onclick="sendChatMessage()" class="bg-teal-600 hover:bg-teal-700 px-3 py-1.5 rounded-xl text-white font-bold text-xs"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Call Controls Toolbar -->
+    <div class="p-5 bg-slate-900 border-t border-slate-800 flex justify-center items-center space-x-6">
+      <button onclick="toggleMic()" id="micBtn" class="w-12 h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-lg transition">
+        <i class="fa-solid fa-microphone"></i>
+      </button>
+
+      <button onclick="toggleCam()" id="camBtn" class="w-12 h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-lg transition">
+        <i class="fa-solid fa-video"></i>
+      </button>
+
+      <button onclick="alert('স্ক্রিন শেয়ার সিমুলেশন অ্যাক্টিভ')" class="w-12 h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-lg transition">
+        <i class="fa-solid fa-desktop"></i>
+      </button>
+
+      <button onclick="endVideoCall()" class="px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-lg shadow-rose-600/30 flex items-center transition">
+        <i class="fa-solid fa-phone-slash mr-2"></i> কল শেষ করুন
+      </button>
+    </div>
+
+  </div>
+
+  <!-- 5. DIGITAL PRESCRIPTION VIEWER & DOWNLOADER MODAL -->
+  <div id="prescriptionModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 my-8">
+      
+      <div class="no-print flex justify-between items-center pb-4 mb-4 border-b border-slate-200">
+        <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">সেশন সফলভাবে সম্পন্ন হয়েছে</span>
+        <div class="flex space-x-2">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-teal-600 text-white font-bold text-xs hover:bg-teal-700 flex items-center shadow">
+            <i class="fa-solid fa-print mr-1.5"></i> প্রিন্ট / PDF ডাউনলোড
+          </button>
+          <button onclick="closeModal('prescriptionModal')" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Prescription Document -->
+      <div id="printablePrescription" class="p-6 bg-white border border-slate-300 rounded-2xl space-y-6">
+        
+        <!-- Header -->
+        <div class="flex justify-between items-start border-b-2 border-teal-600 pb-4">
+          <div>
+            <h2 class="text-2xl font-bold text-teal-700 font-display">Therapy Lab</h2>
+            <p class="text-xs text-slate-600">ডিজিটাল থেরাপি ও টেলিহেলথ সেন্টার</p>
+            <p class="text-[10px] text-slate-500">লাইসেন্স নং: TL-BD-2026/890</p>
+          </div>
+          <div class="text-right text-xs">
+            <strong id="rxDocName" class="text-slate-900 block font-bold text-sm">ডঃ আরিয়ানা রহমান</strong>
+            <span id="rxDocDeg" class="text-slate-600 block">এফসিপিএস (সাইকিয়াট্রি)</span>
+            <span class="text-teal-700 font-semibold">BMDC Reg: A-65892</span>
+          </div>
+        </div>
+
+        <!-- Patient Info Bar -->
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 grid grid-cols-4 gap-2 text-xs">
+          <div><span class="text-slate-500 block">রোগীর নাম:</span> <strong id="rxPatientName" class="text-slate-900">আরিফ ফুলু</strong></div>
+          <div><span class="text-slate-500 block">বয়স/লিঙ্গ:</span> <strong class="text-slate-900">২৮ / পুরুষ</strong></div>
+          <div><span class="text-slate-500 block">তারিখ:</span> <strong class="text-slate-900">২২ জুলাই, ২০২৬</strong></div>
+          <div><span class="text-slate-500 block">প্রেসক্রিপশন আইডি:</span> <strong class="text-teal-700">#TL-2026-8942</strong></div>
+        </div>
+
+        <!-- Clinical Diagnosis -->
+        <div>
+          <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">রোগ নির্ণয় (Clinical Diagnosis):</h4>
+          <p class="text-xs text-slate-800 bg-amber-50 p-2.5 rounded-lg border border-amber-200 font-medium">
+            মাইন্ড ডিপ্রেশন ও সার্ভাইকেল স্পন্ডাইলোসিস মাসল স্পাজম। (Mild Anxiety & Postural Strain)
+          </p>
+        </div>
+
+        <!-- Prescribed Exercises & Therapy Plan -->
+        <div>
+          <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">থেরাপি প্ল্যান ও গাইডলাইন (Rx):</h4>
+          <ol class="list-decimal list-inside text-xs space-y-1.5 text-slate-800 font-medium">
+            <li>ঘাড় ও স্ক্যাপুলা রি-লার্নিং থেরাপি ব্যায়াম (প্রতিদিন ২ বার, ১০ মিনিট করে)</li>
+            <li>মাইন্ডফুলনেস ডিপ ব্রিদিং এক্সারসাইজ (ঘুমানোর পূর্বে ১৫ মিনিট)</li>
+            <li>পরবর্তী ১০ দিন ভারী ওজন তোলা নিষেধ ও হট ওয়াটার ব্যাগ সেক ব্যবহার করুন।</li>
+          </ol>
+        </div>
+
+        <!-- Doctor Seal & Signature -->
+        <div class="pt-8 flex justify-between items-end text-xs">
+          <div>
+            <p class="text-[10px] text-slate-400">পরবর্তী ফলোআপ সেশন: ৭ দিন পর</p>
+          </div>
+          <div class="text-center">
+            <div class="w-32 border-b border-slate-400 mb-1"></div>
+            <span class="font-bold text-slate-800 block">ডাক্তারের ডিজিটাল স্বাক্ষর</span>
+            <span class="text-[10px] text-teal-600">Therapy Lab Certified</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 6. AUTHENTICATION & MOBILE OTP MODAL -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl relative border border-slate-100 text-center space-y-4">
+      
+      <button onclick="closeModal('authModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg p-2">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-2xl mx-auto">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-900">লগইন বা সাইনআপ করুন</h3>
+      <p class="text-xs text-slate-500">আপনার মোবাইল নম্বর দিন, আমরা ৪-ডিজিটের OTP ভেরিফিকেশন কোড পাঠাবো।</p>
+
+      <div id="phoneStep" class="space-y-3">
+        <div class="relative">
+          <span class="absolute left-3 top-3 text-xs font-bold text-slate-500">+৮৮</span>
+          <input type="tel" id="loginPhoneInput" value="01712345678" placeholder="017XXXXXXXX" class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <button onclick="sendOtp()" class="w-full py-3 rounded-xl bg-teal-600 text-white font-bold text-xs hover:bg-teal-700 shadow-md">
+          OTP কোড পাঠান
+        </button>
+      </div>
+
+      <!-- OTP Input Step -->
+      <div id="otpStep" class="hidden space-y-3">
+        <p class="text-xs text-emerald-600 font-bold">কোড পাঠানো হয়েছে: +8801712345678</p>
+        <div class="flex justify-center space-x-2">
+          <input type="text" maxlength="4" id="otpValue" value="1234" class="w-32 py-2 text-center text-xl font-mono font-bold tracking-widest border-2 border-teal-500 rounded-xl focus:outline-none" />
+        </div>
+        <button onclick="verifyOtp()" class="w-full py-3 rounded-xl bg-teal-600 text-white font-bold text-xs hover:bg-teal-700 shadow-md">
+          সাইনইন নিশ্চিত করুন
+        </button>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100">
+        <button onclick="verifyOtp()" class="w-full py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50 flex items-center justify-center">
+          <i class="fa-brands fa-google text-rose-500 mr-2"></i> Google অ্যাকাউন্টে সাইনইন
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ==================== VANILLA JAVASCRIPT STATE LOGIC ==================== -->
+  <script>
+    // State Variables
+    let currentUser = null;
+    let selectedDoctor = 'ariana';
+    let wizardData = { type: 'psychotherapy', duration: '1week', time: 'evening' };
+    let wizardCurrentStep = 1;
+    let callTimerInterval = null;
+    let callSeconds = 930; // 00:15:30 start
+
+    // Branch Data
+    const branches = {
+      dhanmondi: {
+        title: "ধানমন্ডি সেন্টার ও হেডঅফিস",
+        address: "হাউস ৪২, রোড ১১/এ, ধানমন্ডি, ঢাকা - ১২০৯ (ধানমন্ডি ৮ নম্বর ব্রিজের নিকটে)",
+        hours: "প্রতিদিন সকাল ৮:০০ - রাত ১০:০০",
+        phone: "০১৭০০-১২৩৪৫৬",
+        doctors: "১৫+ জন বিশেষজ্ঞ ডাক্তার",
+        pin: "Therapy Lab Dhanmondi",
+        img: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=1200&auto=format&fit=crop&q=80"
+      },
+      uttara: {
+        title: "উত্তরা ফিজিক্যাল ক্লিনিক",
+        address: "সেক্টর ৭, রবীন্দ্র সরণি, উত্তরা, ঢাকা - ১২৩০",
+        hours: "প্রতিদিন সকাল ৯:০০ - রাত ৯:০০",
+        phone: "০১৭০০-৯৮৭৬৫৪",
+        doctors: "১০+ জন বিশেষজ্ঞ ডাক্তার",
+        pin: "Therapy Lab Uttara",
+        img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&auto=format&fit=crop&q=80"
+      },
+      chattogram: {
+        title: "চট্টগ্রাম জিইসি শাখা",
+        address: "জিইসি মোড়, নাসিরাবাদ, চট্টগ্রাম - ৪০০০",
+        hours: "প্রতিদিন সকাল ৯:০০ - রাত ৮:০০",
+        phone: "০৩১-৬৫৮৯২১",
+        doctors: "৮+ জন বিশেষজ্ঞ ডাক্তার",
+        pin: "Therapy Lab Chattogram",
+        img: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1200&auto=format&fit=crop&q=80"
+      },
+      sylhet: {
+        title: "সিলেট জিন্দাবাজার ক্লিনিক",
+        address: "জিন্দাবাজার পয়েন্ট, সিলেট -৩১০০",
+        hours: "প্রতিদিন সকাল ১০:০০ - রাত ৮:০০",
+        phone: "০৮২১-৭৬৫৮৯২",
+        doctors: "৬+ জন বিশেষজ্ঞ ডাক্তার",
+        pin: "Therapy Lab Sylhet",
+        img: "https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=1200&auto=format&fit=crop&q=80"
+      }
+    };
+
+    // Doctor Data Details
+    const doctorsData = {
+      ariana: {
+        name: "ডঃ আরিয়ানা রহমান",
+        specialty: "সাইকিয়াট্রি ও সাইকোথেরাপি",
+        degrees: "এমবিবিএস (ডিইউ), এফসিপিএস (সাইকিয়াট্রি), এমডি (মানসিক রোগ)",
+        rating: "৪.৯ (১৪০+ রোগী রিভিউ)",
+        img: "/src/assets/images/doctor_female_profile_1784660985189.jpg",
+        bio: "ডঃ আরিয়ানা রহমান দীর্ঘ ১০ বছর ধরে মানসিক স্বাস্থ্য ও সাইকোথেরাপি সেবা প্রদান করে আসছেন। তিনি সিবিটি (CBT) এবং মাইন্ডফুলনেস থেরাপিতে বিশেষ প্রশিক্ষণপ্রাপ্ত।"
+      },
+      tanvir: {
+        name: "ডঃ তানভীর আহমেদ",
+        specialty: "কনসালটেন্ট ফিজিওথেরাপি",
+        degrees: "বিপিটি (ডিইউ), এমপিটি (অর্থোপেডিকস, ইউকে), পিজিডি (স্পোর্টস)",
+        rating: "৪.৯৫ (১৮০+ রোগী রিভিউ)",
+        img: "/src/assets/images/doctor_male_profile_1784660999703.jpg",
+        bio: "ডঃ তানভীর আহমেদ পিঠ ও কোমর ব্যথায় অস্ট্রিওপ্যাথি ও আধুনিক ফিজিওথেরাপি চিকিৎসায় আন্তর্জাতিক ডিগ্রিধারী।"
+      },
+      sabiha: {
+        name: "ডঃ সাবিহা আক্তার",
+        specialty: "স্পিচ ও ল্যাঙ্গুয়েজ থেরাপিস্ট",
+        degrees: "বিএসসি (স্পিচ অ্যান্ড ল্যাঙ্গুয়েজ থেরাপি, সিআরপি), এমএস (ডিইউ)",
+        rating: "৪.৮৫ (৯৫+ রোগী রিভিউ)",
+        img: "https://images.unsplash.com/photo-1594824813566-8885536551b8?w=800&auto=format&fit=crop&q=80",
+        bio: "ডঃ সাবিহা আক্তার শিশু ও বয়স্কদের স্পিচ থেরাপি ও তোতলামি চিকিৎসায় ৮ বছরেরও বেশি সময় ধরে সফল সেবা দিয়ে আসছেন।"
+      }
+    };
+
+    // Modal Handlers
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Doctor Filter
+    function filterDoctors() {
+      const query = document.getElementById('doctorSearchInput').value.toLowerCase();
+      const specialty = document.getElementById('specialtyFilter').value;
+      const cards = document.querySelectorAll('.doctor-card');
+
+      cards.forEach(card => {
+        const docName = card.getAttribute('data-name').toLowerCase();
+        const docSpec = card.getAttribute('data-specialty');
+
+        const matchesQuery = docName.includes(query);
+        const matchesSpec = (specialty === 'all' || docSpec === specialty);
+
+        if (matchesQuery && matchesSpec) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Branch Switcher
+    function switchBranch(key) {
+      const b = branches[key];
+      if (!b) return;
+
+      document.querySelectorAll('.branch-tab').forEach(t => {
+        t.classList.remove('text-teal-600', 'border-teal-600');
+        t.classList.add('text-slate-500', 'border-transparent');
+      });
+
+      const activeTab = document.getElementById('tab-' + key);
+      if (activeTab) {
+        activeTab.classList.add('text-teal-600', 'border-teal-600');
+        activeTab.classList.remove('text-slate-500', 'border-transparent');
+      }
+
+      document.getElementById('branchTitle').innerText = b.title;
+      document.getElementById('branchAddress').innerHTML = `<i class="fa-solid fa-location-dot text-teal-600 mr-2"></i> ${b.address}`;
+      document.getElementById('branchHours').innerText = b.hours;
+      document.getElementById('branchPhone').innerText = b.phone;
+      document.getElementById('branchDoctors').innerText = b.doctors;
+      document.getElementById('mapPinLabel').innerText = b.pin;
+      document.getElementById('simulatedMap').style.backgroundImage = `url('${b.img}')`;
+    }
+
+    // View Doctor Profile
+    function viewDoctorProfile(docKey) {
+      const d = doctorsData[docKey] || doctorsData.ariana;
+      document.getElementById('docModalImage').src = d.img;
+      document.getElementById('docModalName').innerText = d.name;
+      document.getElementById('docModalSpecialty').innerText = d.specialty;
+      document.getElementById('docModalDegrees').innerText = d.degrees;
+      document.getElementById('docModalRating').innerText = d.rating;
+      document.getElementById('docModalBio').innerText = d.bio;
+      openModal('doctorModal');
+    }
+
+    // Initiate Booking
+    function initiateBooking(docKey) {
+      selectedDoctor = docKey;
+      const d = doctorsData[docKey] || doctorsData.ariana;
+      document.getElementById('bookingDocName').innerText = `${d.name} (${d.specialty})`;
+      openModal('bookingPaymentModal');
+    }
+
+    // Wizard Logic
+    function selectWizardOption(category, val, el) {
+      wizardData[category] = val;
+      const parent = el.parentElement;
+      parent.querySelectorAll('.wizard-option').forEach(o => {
+        o.classList.remove('border-teal-600', 'bg-teal-50');
+      });
+      el.classList.add('border-teal-600', 'bg-teal-50');
+    }
+
+    function navigateWizard(direction) {
+      wizardCurrentStep += direction;
+      if (wizardCurrentStep < 1) wizardCurrentStep = 1;
+      if (wizardCurrentStep > 4) wizardCurrentStep = 4;
+
+      document.querySelectorAll('.wizard-step').forEach(s => s.classList.add('hidden'));
+
+      if (wizardCurrentStep === 1) {
+        document.getElementById('wizardStep1').classList.remove('hidden');
+        document.getElementById('wizardProgressBar').style.width = '33%';
+        document.getElementById('wizardBackBtn').disabled = true;
+      } else if (wizardCurrentStep === 2) {
+        document.getElementById('wizardStep2').classList.remove('hidden');
+        document.getElementById('wizardProgressBar').style.width = '66%';
+        document.getElementById('wizardBackBtn').disabled = false;
+      } else if (wizardCurrentStep === 3) {
+        document.getElementById('wizardStep3').classList.remove('hidden');
+        document.getElementById('wizardProgressBar').style.width = '90%';
+        document.getElementById('wizardControls').classList.remove('hidden');
+      } else if (wizardCurrentStep === 4) {
+        document.getElementById('wizardStepResult').classList.remove('hidden');
+        document.getElementById('wizardProgressBar').style.width = '100%';
+        document.getElementById('wizardControls').classList.add('hidden');
+      }
+    }
+
+    // Service Detail Modal Simulation
+    function openServiceDetail(serviceKey) {
+      alert('Therapy Lab এর এই সার্ভিসের বিস্তারিত গাইডলাইন ও থেরাপিস্টদের তালিকা দেখতে ডাক্তারবৃন্দ সেকশনে যান।');
+      location.href = '#doctors';
+    }
+
+    // Payment Tab Selector
+    function selectPaymentTab(method) {
+      document.querySelectorAll('.pay-tab').forEach(t => {
+        t.classList.remove('border-2', 'border-teal-600', 'bg-teal-50');
+        t.classList.add('border', 'border-slate-200');
+      });
+
+      const titleMap = {
+        bkash: 'bKash ওয়ালেট থেকে পেমেন্ট (সিমুলেশন)',
+        nagad: 'Nagad ওয়ালেট থেকে পেমেন্ট (সিমুলেশন)',
+        rocket: 'Rocket ওয়ালেট থেকে পেমেন্ট (সিমুলেশন)',
+        card: 'Visa / Mastercard পেমেন্ট (সিমুলেশন)'
+      };
+
+      document.getElementById('payMethodTitle').innerText = titleMap[method] || titleMap.bkash;
+    }
+
+    // Payment Processing
+    function processPayment(e) {
+      e.preventDefault();
+      document.getElementById('paymentProcessingOverlay').classList.remove('hidden');
+
+      setTimeout(() => {
+        document.getElementById('paymentProcessingOverlay').classList.add('hidden');
+        closeModal('bookingPaymentModal');
+        startVideoCall();
+      }, 1500);
+    }
+
+    // Video Call Controller
+    function startVideoCall() {
+      document.getElementById('videoCallRoom').classList.remove('hidden');
+      
+      const doc = doctorsData[selectedDoctor] || doctorsData.ariana;
+      document.getElementById('videoRoomDoctorName').innerText = `${doc.name} (লাইভ কনসাল্টেশন)`;
+      document.getElementById('mainDocStreamImg').src = doc.img;
+
+      // Start live camera if allowed
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+          .then(stream => {
+            const v = document.getElementById('userCamVideo');
+            v.srcObject = stream;
+            v.classList.remove('hidden');
+            document.getElementById('userCamFallback').classList.add('hidden');
+          })
+          .catch(err => {
+            console.log('Webcam not accessible, using fallback preview.');
+          });
+      }
+
+      // Start Call Timer
+      callSeconds = 930;
+      clearInterval(callTimerInterval);
+      callTimerInterval = setInterval(() => {
+        callSeconds++;
+        const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+        const secs = String(callSeconds % 60).padStart(2, '0');
+        document.getElementById('callTimer').innerText = `00:${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function toggleMic() {
+      const b = document.getElementById('micBtn');
+      b.classList.toggle('bg-rose-600');
+    }
+
+    function toggleCam() {
+      const b = document.getElementById('camBtn');
+      b.classList.toggle('bg-rose-600');
+    }
+
+    function toggleChatDrawer() {
+      document.getElementById('chatDrawer').classList.toggle('hidden');
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatInputMsg');
+      const val = input.value.trim();
+      if (!val) return;
+
+      const chatBox = document.getElementById('chatMessages');
+      
+      const userMsg = document.createElement('div');
+      userMsg.className = "bg-teal-600 p-2.5 rounded-xl max-w-[85%] text-white ml-auto";
+      userMsg.innerHTML = `<strong class="text-[10px] text-teal-200 block">আপনি</strong>${val}`;
+      chatBox.appendChild(userMsg);
+
+      input.value = '';
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      // Auto reply from doctor simulator
+      setTimeout(() => {
+        const docMsg = document.createElement('div');
+        docMsg.className = "bg-slate-800 p-2.5 rounded-xl max-w-[85%] text-slate-200";
+        docMsg.innerHTML = `<strong class="text-[10px] text-teal-400 block">ডাক্তার</strong>ধন্যবাদ, আমি আপনার বার্তাটি পেয়েছি। থেরাপি চালিয়ে যান।`;
+        chatBox.appendChild(docMsg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 1200);
+    }
+
+    function endVideoCall() {
+      clearInterval(callTimerInterval);
+      document.getElementById('videoCallRoom').classList.add('hidden');
+      openModal('prescriptionModal');
+    }
+
+    // Auth Simulation
+    function sendOtp() {
+      document.getElementById('phoneStep').classList.add('hidden');
+      document.getElementById('otpStep').classList.remove('hidden');
+    }
+
+    function verifyOtp() {
+      currentUser = { name: "আরিফ ফুলু", phone: "01712345678" };
+      closeModal('authModal');
+      
+      // Update Auth Nav
+      document.getElementById('authNavContainer').innerHTML = `
+        <div class="flex items-center space-x-2 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-xl">
+          <i class="fa-solid fa-user-check text-teal-600"></i>
+          <span class="text-xs font-bold text-slate-800">${currentUser.name}</span>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
